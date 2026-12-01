@@ -15,7 +15,7 @@
   <meta property="og:url" content="https://palabraplay.netlify.app/">
   <meta property="og:image" content="https://palabraplay.netlify.app/icons/icon-512.png">
   <meta name="twitter:card" content="summary">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"PalabraPlay","url":"https://palabraplay.netlify.app/","inLanguage":"es","description":"Mi Chagra, un juego andino gratis para jugar en el navegador."},{"@type":"Organization","name":"Art Philip Studio","url":"https://palabraplay.netlify.app/","sameAs":["https://github.com/Art-Philip-Studio","https://www.instagram.com/art_philip_studio/","https://art-philip-studio.github.io/Art-Philip-Studio/"]},{"@type":"ItemList","name":"Juegos de PalabraPlay","itemListElement":[{"@type":"ListItem","position":1,"name":"Mi Chagra","url":"https://palabraplay.netlify.app/chagra/index.html"},{"@type":"ListItem","position":2,"name":"Finca Esperanza","url":"https://palabraplay.netlify.app/finca-esperanza/index.html"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"PalabraPlay","url":"https://palabraplay.netlify.app/","inLanguage":"es","description":"Mi Chagra, un juego andino gratis para jugar en el navegador."},{"@type":"Organization","name":"Art Philip Studio","url":"https://palabraplay.netlify.app/","sameAs":["https://github.com/Art-Philip-Studio","https://www.instagram.com/art_philip_studio/","https://art-philip-studio.github.io/Art-Philip-Studio/"]},{"@type":"ItemList","name":"Juegos de PalabraPlay","itemListElement":[{"@type":"ListItem","position":1,"name":"Mi Chagra","url":"https://palabraplay.netlify.app/chagra/index.html"},{"@type":"ListItem","position":2,"name":"Finca Esperanza","url":"https://palabraplay.netlify.app/finca-esperanza/index.html"},{"@type":"ListItem","position":3,"name":"Axolote Survivor","url":"https://josetellodev.itch.io/axolote-survivor"}]}]}</script>
   <link rel="manifest" href="manifest.json">
   <!-- Soporte de "Agregar a pantalla de inicio" en iOS (Safari no usa manifest.json) -->
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -662,7 +662,7 @@
     </section>
 
     <!-- HERO GRID — Tarjetas animadas -->
-    <div class="hero-grid" id="hero-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px">
+    <div class="hero-grid" id="hero-grid" style="max-width:1100px">
 
       <!-- MI CHAGRA -->
       <div class="game-card" id="card-chagra" onclick="openGame('chagra')">
@@ -682,6 +682,14 @@
           <div style="width:100%;height:100%;background:#cfe3a8 url('finca-esperanza/assets/personajes/hermanos_portada.jpg') center 30%/cover"></div>
         </div>
         <div class="card-foot"><div class="game-name">Finca Esperanza 🧩</div><div class="play-btn">▶ Jugar Finca Esperanza</div></div>
+      </div>
+
+      <!-- AXOLOTE SURVIVOR (se juega en itch.io) -->
+      <div class="game-card" id="card-axolote-survivor" onclick="openGame('axolote-survivor')">
+        <div class="preview-area">
+          <div style="width:100%;height:100%;background:#3aa0c8 url('axolote-survivor/portada.jpg') center 12%/cover"></div>
+        </div>
+        <div class="card-foot"><div class="game-name">Axolote Survivor 🦎</div><div class="play-btn">▶ Jugar Axolote Survivor</div></div>
       </div>
 
     </div>
@@ -867,7 +875,7 @@
     </div>
     <div class="foot-copy">© 2026 PalabraPlay · Art Philip Studio · 100% Gratis</div>
   </div>
-  <p class="foot-disclaimer">Mi Chagra y Finca Esperanza son juegos originales de Art Philip Studio. No está afiliado a ninguna otra marca ni empresa de videojuegos.</p>
+  <p class="foot-disclaimer">Mi Chagra, Finca Esperanza y Axolote Survivor son juegos originales de Art Philip Studio. No está afiliado a ninguna otra marca ni empresa de videojuegos.</p>
 </footer>
 
 <script>
@@ -898,13 +906,28 @@ const GAMES = [
     plays:'',
     tags:['accion','new'],
     hero:true
+  },
+  {
+    id:'axolote-survivor',
+    name:'Axolote Survivor',
+    emoji:'🦎',
+    color:'c1',
+    desc:'Nada, esquiva y sobrevive a jefes en el fondo del lago.',
+    url:'https://josetellodev.itch.io/axolote-survivor',
+    ext:true,
+    label:'new',
+    stars:'',
+    plays:'',
+    tags:['accion','new','itch'],
+    hero:true
   }
 ];
 
 // Textos de cada página de juego (edítalos a tu gusto)
 const META = {
   'chagra':{cat:'Granja',about:'Mi Chagra es un juego andino original: siembra y cosecha en tu chagra, cuida a tus cuyes, lleva la cosecha al mercado en tu burrito y compra nuevos terrenos en el mapa.',how:['Toca o arrastra en el campo y la abuelita camina hacia ese punto.','Toca las plantas para cuidarlas y cosecharlas.','Desliza hacia la izquierda para explorar el camino.','Lleva la cosecha al mercado y véndela cuando el precio esté bueno.','Usa el mapa para comprar nuevos terrenos.']},
-  'finca-esperanza':{cat:'Granja · Fusión',about:'Dos hermanos compran una finca en ruinas. Fusiona objetos iguales para criar gallinas y cultivar, entrega pedidos a los vecinos para ganar monedas, repara la finca y espanta a zorros, búhos y águilas con un minijuego.',how:['Toca el semillero o el nido para sacar objetos.','Toca un objeto y luego otro igual (o arrástralo sobre él) para fusionarlos.','Toca Entregar cuando tengas lo que pide el comprador y gana monedas.','Usa las monedas en la pestaña Finca para reparar el establo, el corral, la huerta y el puesto.','Cuando aparezca un intruso, tócalo rápido para espantarlo antes de que se acabe el tiempo.']}
+  'finca-esperanza':{cat:'Granja · Fusión',about:'Dos hermanos compran una finca en ruinas. Fusiona objetos iguales para criar gallinas y cultivar, entrega pedidos a los vecinos para ganar monedas, repara la finca y espanta a zorros, búhos y águilas con un minijuego.',how:['Toca el semillero o el nido para sacar objetos.','Toca un objeto y luego otro igual (o arrástralo sobre él) para fusionarlos.','Toca Entregar cuando tengas lo que pide el comprador y gana monedas.','Usa las monedas en la pestaña Finca para reparar el establo, el corral, la huerta y el puesto.','Cuando aparezca un intruso, tócalo rápido para espantarlo antes de que se acabe el tiempo.']},
+  'axolote-survivor':{cat:'Acción · Supervivencia',about:'Eres un pequeño axolote que debe sobrevivir en el fondo del lago. Nada, esquiva ataques, junta perlas y mejora tus armas para enfrentarte a jefes cada vez más fuertes. Este juego se abre en itch.io.',how:['Toca «Jugar en itch.io» para abrir el juego en una pestaña nueva.','En itch.io toca «Run game» para empezar.','Usa el botón de pantalla completa para jugar más cómodo.','Funciona en computadora, celular y tablet, en vertical u horizontal.']}
 };
 
 // ── FAVORITOS (se guardan en este dispositivo) ──
